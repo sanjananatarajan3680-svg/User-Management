@@ -1,3 +1,4 @@
+
 package com.usermanagement.model;
 
 import lombok.Data;
@@ -6,6 +7,8 @@ import lombok.AllArgsConstructor;
 
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @Data
 @NoArgsConstructor
@@ -17,11 +20,17 @@ public class User {
     private String id;
 
     private String fullName;
+
     private String email;
+
     private String phone;
+
     private String username;
+
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String password;
+
     private String role;
+
     private boolean active;
 }
-
